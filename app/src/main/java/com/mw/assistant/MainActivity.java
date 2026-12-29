@@ -101,7 +101,6 @@ public class MainActivity extends AppCompatActivity {
                     .url("https://googleapis.com" + API_KEY)
                     .post(body)
                     .build();
-
             client.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, IOException e) {
