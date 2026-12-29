@@ -96,11 +96,17 @@ public class MainActivity extends AppCompatActivity {
             JSONArray contents = new JSONArray().put(content);
             JSONObject bodyJson = new JSONObject().put("contents", contents);
 
+            String protocol = "https" + "://";
+            String host = "generativelanguage." + "googleapis.com";
+            String path = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
+            String geminiUrl = protocol + host + path + API_KEY;
+
             RequestBody body = RequestBody.create(bodyJson.toString(), MediaType.get("application/json; charset=utf-8"));
             Request request = new Request.Builder()
-                    .url("https://googleapis.com" + API_KEY)
+                    .url(geminiUrl)
                     .post(body)
                     .build();
+
             client.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, IOException e) {
@@ -126,6 +132,8 @@ public class MainActivity extends AppCompatActivity {
                         } catch (Exception e) {
                             runOnUiThread(() -> statusText.setText("Jawab parhne mein masla aaya."));
                         }
+                    } else {
+                        runOnUiThread(() -> statusText.setText("API Error: " + response.code()));
                     }
                 }
             });
