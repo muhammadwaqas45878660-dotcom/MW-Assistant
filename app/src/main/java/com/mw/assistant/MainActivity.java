@@ -3,12 +3,15 @@ package com.mw.assistant;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
 import android.speech.tts.TextToSpeech;
+import android.view.Gravity;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
@@ -32,10 +35,37 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
 
-        statusText = findViewById(R.id.statusText);
-        micButton = findViewById(R.id.micButton);
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setGravity(Gravity.CENTER);
+        layout.setPadding(60, 60, 60, 60);
+        layout.setBackgroundColor(Color.parseColor("#0D1117"));
+
+        TextView titleText = new TextView(this);
+        titleText.setText("M W");
+        titleText.setTextColor(Color.parseColor("#58A6FF"));
+        titleText.setTextSize(42);
+        layout.addView(titleText);
+
+        statusText = new TextView(this);
+        statusText.setText("Assalam-o-Alaikum! Neeche button daba kar mujh se baat karein.");
+        statusText.setTextColor(Color.parseColor("#E6EDF3"));
+        statusText.setTextSize(18);
+        statusText.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
+        statusText.setLayoutParams(params);
+        layout.addView(statusText);
+
+        micButton = new Button(this);
+        micButton.setText("Bolein (Speak)");
+        micButton.setTextSize(18);
+        micButton.setBackgroundColor(Color.parseColor("#238636"));
+        micButton.setTextColor(Color.WHITE);
+        layout.addView(micButton);
+
+        setContentView(layout);
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.RECORD_AUDIO}, 1);
